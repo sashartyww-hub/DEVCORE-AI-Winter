@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#061b20"><title>DEVCORE — 2027 / Winter night</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas><div class="aurora"></div><div class="grain"></div><div class="starfield"></div>
+<div class="site-shell">
+  <header class="masthead">
+    <a class="wordmark" href="#home" aria-label="DEVCORE home"><span class="mark">D</span><span>DEVCORE<small>PRIVATE AI SPACE</small></span></a>
+    <div class="mast-right"><span class="season"><i></i> WINTER / 2027</span><span class="top-clock"><small>ЛЬВІВ · LOCAL TIME</small><b id="time">--:--:--</b></span></div>
+  </header>
+
+  <nav class="top-menu" aria-label="Головне меню">
+    <button class="menu-btn snow-action" data-view="settings">⚙ <span>Налаштування</span></button>
+    <button class="menu-btn active snow-action" data-view="ai">✧ <span>Мій AI</span></button>
+    <button class="menu-btn snow-action" data-view="team">♧ <span>Група AI</span><small>5 AGENTS</small></button>
+    <button class="menu-btn snow-action" data-view="stats">▥ <span>Статистика</span></button>
+    <button class="menu-btn snow-action" data-view="about">❄ <span>Про нас</span></button>
+    <button class="menu-btn snow-action" id="brainNav">🧠 <span>Memory Brain</span></button>
+  </nav>
+  <section class="extra-view" id="view-settings" hidden>
+    <div class="view-heading"><div class="eyebrow"><span></span> PERSONAL CONTROL</div><h2>Налаштування <em>простору</em></h2><p>Керуй локальним AI та виглядом DEVCORE.</p></div>
+    <div class="view-grid">
+      <article class="glass-card setting-card"><h3>Модель Ollama</h3><p>Обери локальну модель, яка відповідатиме в чаті.</p><select id="settingsModel" class="wide-select"><option value="">Завантаження моделей…</option></select><button class="panel-action" id="settingsRefresh">Оновити список</button></article>
+      <article class="glass-card setting-card"><h3>Характер AI</h3><p>Визнач стиль відповідей Нейро.</p><select id="settingsMode" class="wide-select"><option value="general">Універсальний</option><option value="coder">Програміст</option><option value="creative">Креативний</option><option value="analyst">Аналітик</option><option value="concise">Короткі відповіді</option></select><button class="panel-action" id="applySettings">Застосувати</button></article>
+      <article class="glass-card setting-card"><h3>Пам’ять Нейро</h3><p>Короткі факти, які AI враховує в наступних розмовах. Зберігаються локально.</p><textarea id="memoryText" rows="5" placeholder="Наприклад: мене звати Саша; працюємо над DEVCORE AI…"></textarea><button class="panel-action" id="saveMemory">Зберегти пам’ять</button></article><article class="glass-card setting-card"><h3>Приватність</h3><p>Чати та статистика зберігаються у сховищі цього браузера на твоєму ПК. Запити до моделі йдуть у локальний Ollama.</p><span class="privacy-pill">⌁ LOCAL · PRIVATE</span></article>
+    </div>
+  </section>
+  <section class="extra-view" id="view-team" hidden>
+    <div class="view-heading"><div class="eyebrow"><span></span> MULTI-AGENT WORKSPACE</div><h2>Команда <em>Нейро</em></h2><p>Чотири спеціалісти працюють над задачею, а п’ятий агент-координатор збирає їхні результати.</p></div>
+    <div class="agent-grid">
+      <article class="glass-card agent-card"><b>01 · Programmer</b><span>Пише код, створює функції та виправляє помилки.</span></article>
+      <article class="glass-card agent-card"><b>02 · Designer</b><span>Створює дизайн, інтерфейси та UX.</span></article>
+      <article class="glass-card agent-card"><b>03 · Analyst</b><span>Аналізує вимоги, дані та варіанти рішень.</span></article>
+      <article class="glass-card agent-card"><b>04 · Tester</b><span>Тестує рішення та шукає помилки й ризики.</span></article>
+      <article class="glass-card agent-card"><b>05 · Coordinator</b><span>Керує командою та об’єднує всі результати.</span></article>
+    </div>
+    <div class="team-console glass-card"><label for="teamTask">Завдання для всієї команди</label><textarea id="teamTask" rows="4" placeholder="Опиши, що потрібно зробити…"></textarea><button id="runTeam" class="panel-action">Запустити команду ✦</button><div id="teamProgress" class="team-progress">Команда готова до роботи.</div><div id="teamResults" class="team-results"></div></div>
+  </section>
+  <section class="extra-view" id="view-stats" hidden>
+    <div class="view-heading"><div class="eyebrow"><span></span> YOUR ACTIVITY</div><h2>Твоя активність <em>у DEVCORE</em></h2><p>Рахуємо твої повідомлення, слова й символи — не вигадані токени.</p></div>
+    <div class="stats-tabs"><button class="stats-tab active" data-range="24h">24 години</button><button class="stats-tab" data-range="5d">5 днів</button><button class="stats-tab" data-range="month">Місяць</button></div>
+    <div class="stats-summary" id="statsSummary"></div><div class="stats-chart glass-card"><h3 id="statsTitle">Активність за останні 24 години</h3><div id="statsBars" class="stats-bars"></div></div><div class="glass-card stats-note" id="statsNote">Статистика починає накопичуватися з моменту цього оновлення.</div>
+  </section>
+  <section class="extra-view" id="view-about" hidden>
+    <div class="view-heading"><div class="eyebrow"><span></span> THE PEOPLE & THE AI</div><h2>Історія <em>DEVCORE</em></h2><p>Особистий простір Саші та його AI-помічника Нейро.</p></div>
+    <div class="about-grid"><article class="glass-card about-card"><div class="about-symbol">S</div><div class="card-kicker">THE CREATOR</div><h3>Саша</h3><p>Творець і власник ідеї DEVCORE AI. Ти придумуєш напрям, вигляд і можливості свого простору, тестуєш його на власному ПК та крок за кроком перетворюєш задум на програму.</p><p class="about-quote">«Місце, де ідеї стають реальністю».</p><small>Особистий проєкт · Україна · 2027</small></article><article class="glass-card about-card"><div class="about-symbol">✧</div><div class="card-kicker">YOUR AI COMPANION</div><h3>Нейро</h3><p>Нейро — ім'я твого помічника в DEVCORE. Він працює через вибрану локальну модель Ollama, допомагає думати, писати, аналізувати й створювати. У командному режимі п'ять агентів розглядають завдання з різних боків.</p><p class="about-quote">«Не магія. Інструмент, який ми будуємо разом».</p><small>DEVCORE AI · Local intelligence</small></article></div>
+    <div class="glass-card about-footer"><b>Про DEVCORE</b><p>Приватний локальний AI-простір. Чати, вибір моделей, команда агентів та статистика активності. Модель відповідає на твоєму комп'ютері через Ollama.</p></div>
+  </section>
+  <main id="home">
+    <section class="landing">
+      <div class="hero-copy">
+        <div class="eyebrow"><span></span> A NEW YEAR. A NEW BEGINNING.</div>
+        <h1>Твоя ніч.<br><em>Твій 2027.</em></h1>
+        <p class="lead">Місце, де твої ідеї стають реальністю.<br>Особистий AI. Твій комп’ютер. Твої правила.</p>
+        <div class="hero-actions"><a class="primary-action snow-action" href="#workspace">Відкрити DEVCORE <span>↗</span></a><span class="private-note">⌁　LOCAL & PRIVATE</span></div>
+      </div>
+      <div class="hero-art" aria-hidden="true"><div class="orb orb-a"></div><div class="orb orb-b"></div><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="art-star s1">✦</div><div class="art-star s2">✧</div><div class="art-star s3">·</div><div class="art-caption">LVIV / 49°50′N<br>THE WINTER SKY</div></div>
+    </section>
+    <section class="dashboard" aria-label="Панель DEVCORE">
+      <article class="glass-card model-card">
+        <div class="card-kicker">01 / YOUR INTELLIGENCE</div><div class="model-line"><div><span class="big-number" id="modelCount">—</span><small>LOCAL MODELS</small></div><div class="model-picker"><label for="model">ОБРАТИ AI</label><select id="model"><option value="">Пошук моделей…</option></select></div></div>
+        <div class="model-foot"><span class="status-led" id="modelLed"></span><span id="connection">Перевірка Ollama…</span><button id="refresh" class="tiny-refresh" title="Оновити моделі">↻</button></div>
+        <div class="equalizer" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      </article>
+      <article class="glass-card mode-card">
+        <div class="card-kicker">02 / PERSONALITY</div><div class="mode-title"><span>Твій AI-режим</span><span class="mode-glyph">✧</span></div>
+        <label class="select-label" for="mode">ОБЕРИ ХАРАКТЕР</label><select id="mode" class="wide-select"><option value="general">Універсальний асистент</option><option value="coder">Розробник / програміст</option><option value="creative">Креативний помічник</option><option value="analyst">Аналітик</option><option value="concise">Короткі відповіді</option></select>
+        <p class="mode-hint" id="modelLabel">Модель ще не вибрана</p>
+      </article>
+      <article class="glass-card time-card">
+        <div class="card-kicker">03 / UNTIL THE MAGIC</div><div class="time-title">До 23:00 у Львові</div><div class="timer-row"><div><b id="hh">00</b><small>ГОД</small></div><i>:</i><div><b id="mm">00</b><small>ХВ</small></div><i>:</i><div><b id="ss">00</b><small>СЕК</small></div></div><div class="progress-track"><span id="timeProgress"></span></div><div class="time-foot" id="timeFoot">Кожна хвилина наближає диво.</div>
+      </article>
+    </section>
+    <section class="workspace" id="workspace">
+      <div class="workspace-heading"><div><div class="eyebrow"><span></span> YOUR PRIVATE WORKSPACE</div><h2>Головний чат <em>DEVCORE</em></h2></div><button class="new-chat snow-action" id="newChat">＋ Новий чат</button></div>
+      <div class="chat-panel">
+        <div class="chat-head"><div class="assistant-mark">D</div><div class="assistant-info"><b>DEVCORE Assistant</b><small><span class="live-dot"></span> <span id="chatStatus">Очікує на твоє повідомлення</span></small></div><div class="chat-tools"><select id="chatHistory" title="Історія чатів"><option value="">Поточний чат</option></select><button class="clear-btn" id="exportChat" title="Завантажити чат">Експорт ↓</button><button class="clear-btn" id="clearChat" title="Новий чат">Новий +</button></div></div>
+        <div class="messages" id="messages"><div class="welcome"><div class="welcome-symbol">✧</div><h3>З чого почнемо?</h3><p>Обери модель і напиши свою першу ідею на 2027 рік.</p><div class="suggestions"><button class="snow-action" data-prompt="Привіт, DEVCORE! Давай почнемо новий проєкт.">✦　Новий проєкт</button><button class="snow-action" data-prompt="Допоможи мені написати програму.">⌘　Написати код</button><button class="snow-action" data-prompt="Запропонуй мені ідеї на 2027 рік.">❄　Ідеї на 2027</button></div></div></div>
+        <div class="composer"><div id="attachments" class="attachment-list"></div><div class="input-row"><button id="attachFile" class="attach-btn" title="Додати файл">＋</button><input id="fileInput" type="file" multiple hidden accept=".txt,.md,.json,.csv,.js,.ts,.py,.html,.css,.xml,.yaml,.yml,.log,.pdf,image/*"><textarea id="prompt" rows="1" placeholder="Напиши повідомлення своєму AI…"></textarea><button id="send" class="send snow-action" title="Надіслати">↑</button></div><div class="composer-foot"><span>✧ Локальна обробка через Ollama · файли можна додавати до запиту</span><span>ENTER — надіслати · SHIFT + ENTER — новий рядок</span></div></div>
+      </div>
+      <footer>MADE FOR YOUR IDEAS <span>✦</span> DEVCORE AI <span>✦</span> 2027</footer>
+    </section>
+    <section class="memory-brain-section" id="memoryBrain">
+      <div class="view-heading"><div class="eyebrow"><span></span> LOCAL KNOWLEDGE NETWORK</div><h2>DEVCORE <em>MEMORY BRAIN</em></h2><p>Твоя пам’ять, проєкти й зв’язки між ними — у живій інтерактивній 3D-мережі.</p></div>
+      <div class="brain-layout">
+        <div class="brain-stage glass-card"><div class="brain-topline"><span><i class="status-led ok"></i> LOCAL NEURAL MAP</span><span id="brainNodeCount">0 NODES</span></div><canvas id="brainCanvas" aria-label="Інтерактивна 3D-мережа пам’яті"></canvas><div class="brain-hint">Перетягуй мишкою · Колесо — масштаб · Натисни вузол</div><div class="brain-legend"><span><i class="dot dot-main"></i> Основні спогади</span><span><i class="dot dot-small"></i> Пов’язані точки</span><span><i class="dot dot-project"></i> Проєкти</span></div></div>
+        <aside class="brain-side glass-card"><div class="brain-side-head"><div><div class="card-kicker">MEMORY CONTROL</div><h3>Спогади</h3></div><span class="privacy-pill">LOCAL ONLY</span></div><form id="memoryForm"><input id="memoryId" type="hidden"><label for="memoryTextNew">Новий спогад</label><textarea id="memoryTextNew" rows="3" maxlength="2000" placeholder="Наприклад: Сашко створює DEVCORE AI…" required></textarea><div class="memory-fields"><select id="memoryCategory"><option>Особисте</option><option>Вподобання</option><option>Проєкт</option><option>Технічне</option><option>Загальне</option></select><input id="memoryProject" placeholder="Назва проєкту (необов'язково)" maxlength="100"></div><div class="memory-form-actions"><button class="panel-action" type="submit" id="memorySaveBtn">＋ Зберегти спогад</button><button class="panel-action secondary-action" type="button" id="memoryCancel" hidden>Скасувати</button></div></form><div class="memory-toolbar"><input id="memorySearch" placeholder="⌕ Пошук у пам’яті…"><button id="memoryExport" class="tiny-refresh" title="Експорт пам’яті">↓</button><button id="memoryImportBtn" class="tiny-refresh" title="Імпорт пам’яті">↑</button><input id="memoryImportFile" type="file" accept="application/json" hidden></div><div id="memoryList" class="memory-list"><p class="memory-empty">Завантаження локальних спогадів…</p></div></aside>
+      </div>
+      <div class="brain-footnote">🔒 Усі спогади та чати зберігаються у папці <code>data</code> на цьому комп’ютері. Вони не відправляються в хмару.</div>
+    </section>
+  </main>
+</div>
+<div class="midnight-scene" id="midnight"><div class="midnight-moon"></div><div class="midnight-copy"><span>23:00 · LVIV</span><h2>Нехай ця ніч<br><em>запам’ятається.</em></h2><p>Для тебе. Для твоїх мрій. Для всього, що попереду.</p><button id="closeMidnight">Залишитися в моменті ✦</button></div><div class="firework f-one">✺</div><div class="firework f-two">✧</div><div class="firework f-three">✳</div></div>
+<div class="toast" id="toast"></div><script src="app.js"></script><script src="memory.js"></script>
+</body></html>
